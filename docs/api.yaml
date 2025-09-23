@@ -1,0 +1,60 @@
+openapi: 3.1.0
+info:
+  title: NAXS Market API (Draft)
+  version: 0.0.1
+  description: >-
+    Draft contract describing public endpoints exposed by the delivery layer. Endpoints are placeholders and will
+    be refined prior to M2.
+servers:
+  - url: https://api.naxs.local
+    description: Placeholder staging endpoint
+paths:
+  /v1/ping:
+    get:
+      summary: Health probe
+      operationId: ping
+      responses:
+        '200':
+          description: Successful ping
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+  /v1/reports/{reportId}:
+    get:
+      summary: Fetch a generated research report
+      operationId: getReport
+      parameters:
+        - in: path
+          name: reportId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Report payload
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reportId:
+                    type: string
+                  status:
+                    type: string
+                  generatedAt:
+                    type: string
+                    format: date-time
+                  artifacts:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                        url:
+                          type: string
